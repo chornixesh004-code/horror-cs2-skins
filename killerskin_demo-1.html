@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07100b"><title>KILLERSKIN</title>
+<style>
+:root{--bg:#070b09;--panel:#101914;--line:#24382b;--green:#8dff9b;--muted:#9aac9e;--red:#c43e50}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183322 0,#070b09 55%);color:#eff8f0;font:15px system-ui,Arial;min-height:100vh}
+header{padding:22px 18px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b2b20}
+.logo{font-weight:1000;letter-spacing:3px;font-size:22px;color:var(--green);text-shadow:0 0 18px #48e86c66}.tag{font-size:10px;color:#8da795;letter-spacing:2px}
+button{border:1px solid var(--line);background:#132018;color:#eaffed;border-radius:12px;padding:10px 13px;font-weight:700}
+button.primary{background:linear-gradient(135deg,#8dff9b,#39a957);color:#07100b;border:0}
+button:active{transform:scale(.98)}
+main{padding:16px;max-width:680px;margin:auto;padding-bottom:90px}
+.balance{background:linear-gradient(135deg,#14291b,#0d1711);border:1px solid #31583a;border-radius:18px;padding:17px;display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}
+.balance small,.muted{color:var(--muted)}.amount{font-size:24px;font-weight:900;color:var(--green);margin-top:4px}
+h2{font-size:17px;margin:22px 0 12px}.hero{border:1px solid #314a37;border-radius:18px;padding:20px;background:linear-gradient(140deg,#14251a,#0b100d);position:relative;overflow:hidden}
+.hero:after{content:"☠";position:absolute;right:18px;top:0;font-size:95px;color:#a6ffad12}
+.hero h1{font-size:25px;line-height:1.1;margin:0 0 9px}.hero p{color:#a9b9ac;max-width:75%;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:120px}.caseicon{font-size:30px}.card b{display:block;margin:8px 0 4px}.price{color:var(--green);font-weight:800;font-size:13px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#090f0bfa;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:3}
+.tabs button{background:transparent;border:0;color:#9bad9f;font-size:11px;padding:7px 8px}.tabs button.active{color:var(--green)}
+.view{display:none}.view.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.item{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:13px;margin:9px 0}.item small{color:var(--muted)}.pill{font-size:11px;color:var(--green);border:1px solid #31583a;padding:4px 7px;border-radius:20px}
+.notice{font-size:11px;color:#9bad9f;line-height:1.5;margin-top:18px}
+select{background:#132018;color:white;border:1px solid var(--line);border-radius:9px;padding:8px}
+</style></head>
+<body>
+<header><div><div class="logo">☠ KILLERSKIN</div><div class="tag">DARK • MYSTERY • SKINS</div></div><select id="lang" onchange="setLang(this.value)"><option value="uz">UZ</option><option value="ru">RU</option></select></header>
+<main>
+<section id="home" class="view active">
+<div class="balance"><div><small data-i="balance">SIZNING BALANSINGIZ</small><div class="amount" id="balance">1 000 000 💎</div></div><span class="pill" id="role">PLAYER</span></div>
+<div class="hero"><h1 data-i="welcome">QORONG‘ULIKKA XUSH KELIBSIZ</h1><p data-i="intro">Keysni oching, CS2 skinlarini yuting va kolleksiyangizni to‘plang.</p><button class="primary" onclick="show('cases')" data-i="open">KEYSLARNI KO‘RISH</button></div>
+<h2 data-i="popular">Mashhur keyslar</h2><div class="grid" id="homeCases"></div>
+</section>
+<section id="cases" class="view"><h2 data-i="cases">Keyslar</h2><div class="grid" id="caseGrid"></div><p class="notice" data-i="demo">Demo: ochilgan skinlar virtual inventarga qo‘shiladi. Haqiqiy pul yoki Steam savdosi mavjud emas.</p></section>
+<section id="inventory" class="view"><h2 data-i="inventory">Inventar</h2><div id="inventoryList"></div></section>
+<section id="market" class="view"><h2 data-i="market">Bozor</h2><p class="muted" data-i="marketinfo">Bu demo bozorda inventardagi skinlarni olmosga sotish yoki almashuv taklifini ko‘rish mumkin.</p><div id="marketList"></div></section>
+<section id="profile" class="view"><h2 data-i="profile">Profil</h2><div class="item"><div class="row"><b data-i="account">Hisob turi</b><span class="pill" id="profileRole">PLAYER</span></div><p class="muted" data-i="profiledesc">Telegram akkauntingiz ulanganda profil ma’lumotlari shu yerda ko‘rinadi.</p></div><div class="item"><b data-i="admin">Admin rejimi</b><p class="muted" data-i="admindesc">Hozircha namuna. Haqiqiy admin huquqi serverda Telegram ID orqali tekshiriladi.</p><button onclick="toggleAdmin()" data-i="adminbtn">Demo adminni almashtirish</button></div></section>
+</main>
+<nav class="tabs"><button class="active" onclick="show('home',this)">⌂<br><span data-i="home">Bosh sahifa</span></button><button onclick="show('cases',this)">▣<br><span data-i="cases">Keyslar</span></button><button onclick="show('inventory',this)">▤<br><span data-i="inventory">Inventar</span></button><button onclick="show('market',this)">⇄<br><span data-i="market">Bozor</span></button><button onclick="show('profile',this)">☻<br><span data-i="profile">Profil</span></button></nav>
+<script>
+const translations={
+uz:{balance:"SIZNING BALANSINGIZ",welcome:"QORONG‘ULIKKA XUSH KELIBSIZ",intro:"Keysni oching, CS2 skinlarini yuting va kolleksiyangizni to‘plang.",open:"KEYSLARNI KO‘RISH",popular:"Mashhur keyslar",cases:"Keyslar",inventory:"Inventar",market:"Bozor",profile:"Profil",home:"Bosh sahifa",demo:"Demo: ochilgan skinlar virtual inventarga qo‘shiladi. Haqiqiy pul yoki Steam savdosi mavjud emas.",marketinfo:"Bu demo bozorda inventardagi skinlarni olmosga sotish yoki almashuv taklifini ko‘rish mumkin.",account:"Hisob turi",profiledesc:"Telegram akkauntingiz ulanganda profil ma’lumotlari shu yerda ko‘rinadi.",admin:"Admin rejimi",admindesc:"Hozircha namuna. Haqiqiy admin huquqi serverda Telegram ID orqali tekshiriladi.",adminbtn:"Demo adminni almashtirish"},
+ru:{balance:"ВАШ БАЛАНС",welcome:"ДОБРО ПОЖАЛОВАТЬ В ТЕМНОТУ",intro:"Открывайте кейсы, выигрывайте CS2-скины и собирайте коллекцию.",open:"СМОТРЕТЬ КЕЙСЫ",popular:"Популярные кейсы",cases:"Кейсы",inventory:"Инвентарь",market:"Маркет",profile:"Профиль",home:"Главная",demo:"Демо: скины добавляются в виртуальный инвентарь. Реальных денег и торговли Steam нет.",marketinfo:"В демо-маркете можно продать скин за алмазы или посмотреть предложение обмена.",account:"Тип аккаунта",profiledesc:"После подключения Telegram здесь появятся данные профиля.",admin:"Режим администратора",admindesc:"Это демонстрация. Реальные права администратора проверяются сервером по Telegram ID.",adminbtn:"Переключить демо-админа"}
+};
+const cases=[{name:"Shadow Case",price:5000,icon:"🌑"},{name:"Toxic Case",price:12000,icon:"☣️"},{name:"Nightmare Case",price:25000,icon:"👁️"},{name:"Abyss Case",price:50000,icon:"💀"}];
+const skins=["AK-47 | Neon Rider","AWP | Asiimov","M4A1-S | Hyper Beast","USP-S | Kill Confirmed","Glock-18 | Water Elemental","刀 | Doppler"];
+let balance=1000000,admin=false,items=[];
+function money(n){return n.toLocaleString("en-US").replace(/,/g," ")}
+function renderCases(){let s=cases.map((c,i)=>`<div class="card"><div class="caseicon">${c.icon}</div><b>${c.name}</b><div class="price">${money(c.price)} 💎</div><button style="margin-top:10px;width:100%" onclick="openCase(${i})">${document.documentElement.lang==="ru"?"Открыть":"Ochish"}</button></div>`).join("");document.getElementById("caseGrid").innerHTML=s;document.getElementById("homeCases").innerHTML=s}
+function render(){document.getElementById("balance").textContent=(admin?"∞":money(balance))+" 💎";document.getElementById("role").textContent=admin?"ADMIN":"PLAYER";document.getElementById("profileRole").textContent=admin?"ADMIN":"PLAYER";document.getElementById("inventoryList").innerHTML=items.length?items.map((x,i)=>`<div class="item row"><div>🔫 <b>${x}</b><br><small>Virtual CS2 skin</small></div><button onclick="sell(${i})">+ 2 500 💎</button></div>`).join(""):'<p class="muted">Inventar hozircha bo‘sh.</p>';document.getElementById("marketList").innerHTML=items.length?items.map(x=>`<div class="item">🔫 ${x} <span class="pill">ALMASHUV DEMO</span></div>`).join(""):'<p class="muted">Bozorda hozircha skin yo‘q.</p>'}
+function openCase(i){let c=cases[i];if(!admin&&balance<c.price){alert("Olmos yetarli emas!");return}if(!admin)balance-=c.price;let skin=skins[Math.floor(Math.random()*skins.length)];items.unshift(skin);render();alert("🎉 "+skin+" — inventarga qo‘shildi!")}
+function sell(i){items.splice(i,1);if(!admin)balance+=2500;render()}
+function toggleAdmin(){admin=!admin;render();alert(admin?"Demo admin yoqildi. Haqiqiy tizimda bu faqat server tasdiqlagan admin ID uchun ishlaydi.":"Demo player rejimi.")}
+function show(id,btn){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");else{let b=[...document.querySelectorAll(".tabs button")].find(x=>x.getAttribute("onclick").includes("'"+id+"'"));if(b)b.classList.add("active")}}
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll("[data-i]").forEach(x=>x.textContent=translations[l][x.dataset.i]||x.textContent);renderCases()}
+renderCases();render();
+</script></body></html>
